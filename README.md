@@ -10,7 +10,7 @@
 </p>
 
 ## 🚀 About Me
-* 🎓 2nd-year Computer Science student at Ariel University.
+* 🎓 3nd-year Computer Science student at Ariel University.
 * 💻 Passionate about software engineering, object-oriented design, and networks.
 * 🚁 In my free time, I design, build, and configure custom FPV drones from scratch (micro-soldering & Betaflight).
 * 🪖 Proudly served as a combat soldier and tactical UAV operator in Sayeret Golani.
