@@ -1,36 +1,84 @@
-<div align="center">
-  <h1>Hi there, I'm Nave! 👋</h1>
-  <h3>Computer Science Student & Software Developer</h3>
-</div>
+<!--
+  Nave Kapach — GitHub profile
+  All visuals are self-contained animated SVGs in /assets (fonts are subset + embedded).
+  To change copy or colours: edit assets/_src/build.py and run `python assets/_src/build.py`.
+-->
+
+<a href="https://www.linkedin.com/in/nave-kapach-367b183a5/">
+  <img src="assets/hero.svg" width="100%" alt="Nave Kapach — CS Student, Software Developer, Drone Builder. Open to opportunities." />
+</a>
 
 <p align="center">
-  <a href="https://github.com/Nave-Kapach">
-    <img src="https://github-readme-stats.vercel.app/api?username=Nave-Kapach&show_icons=true&theme=radical&hide_border=true" alt="GitHub Stats" />
-  </a>
+  <a href="https://www.linkedin.com/in/nave-kapach-367b183a5/"><img src="assets/social-linkedin.svg" height="46" alt="LinkedIn" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/Nave-Kapach"><img src="assets/social-github.svg" height="46" alt="GitHub" /></a>
 </p>
 
-## 🚀 About Me
-* 🎓 3nd-year Computer Science student at Ariel University.
-* 💻 Passionate about software engineering, object-oriented design, and networks.
-* 🚁 In my free time, I design, build, and configure custom FPV drones from scratch (micro-soldering & Betaflight).
-* 🪖 Proudly served as a combat soldier and tactical UAV operator in Sayeret Golani.
+<br />
 
-## 🛠️ Tech Stack
-<p align="left">
-  <img src="https://img.shields.io/badge/Java-%23ED8B00.svg?style=for-the-badge&logo=java&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/Python-%233776AB.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white" alt="C" />
-  <img src="https://img.shields.io/badge/C++_Fundamentals-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Git-%23F05032.svg?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-about-light.svg" />
+  <img src="assets/header-about.svg" width="100%" alt="About Me — the person behind the code" />
+</picture>
+
+<table>
+  <tr>
+    <td valign="top" width="44%">
+      <img src="assets/telemetry.svg" width="100%" alt="Pilot telemetry — Callsign: Nave Kapach · Base: Ariel University · Rank: CS student, year 3 · Focus: SWE, Networks, AI · Builds: custom FPV drones · Service: UAV operator, Golani" />
+    </td>
+    <td valign="top" width="56%">
+      <p>
+        I'm a third-year <strong>Computer Science</strong> student at
+        <strong>Ariel University</strong> who loves building things end to end —
+        from clean, <strong>object-oriented design</strong> to getting packets across
+        a <strong>network</strong> reliably. Lately I'm going deeper into
+        <strong>AI systems</strong> and autonomy.
+      </p>
+      <p>
+        Away from the keyboard I build <strong>custom FPV drones</strong> from scratch —
+        micro-soldering, wiring and tuning them in Betaflight. Before university I served
+        as a combat soldier and <strong>tactical UAV operator</strong> in Sayeret Golani.
+      </p>
+      <p>
+        <code>Software Engineering</code>&nbsp;<code>Networks</code>&nbsp;<code>AI</code>&nbsp;<code>FPV</code>
+      </p>
+      <p>
+        📡 <strong>Open to opportunities</strong> and interesting projects —
+        <a href="https://www.linkedin.com/in/nave-kapach-367b183a5/">say hi on LinkedIn</a>.
+      </p>
+    </td>
+  </tr>
+</table>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-loadout-light.svg" />
+  <img src="assets/header-loadout.svg" width="100%" alt="Loadout — languages and tools I fly with" />
+</picture>
+
+<img src="assets/loadout.svg" width="100%" alt="Languages: Java, Python, C, C++ · Tools: Git, GitHub, Linux" />
+
+<br /><br />
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-missions-light.svg" />
+  <img src="assets/header-missions.svg" width="100%" alt="Missions — things I've built" />
+</picture>
+
+<a href="https://github.com/Nave-Kapach/Latent-Space-Explorer">
+  <img src="assets/mission-latent.svg" width="100%" alt="Latent Space Explorer — full-stack app: Python backend for PCA analysis with an interactive JavaFX frontend" />
+</a>
+<img src="assets/mission-streaming.svg" width="100%" alt="Video Streaming Server — custom RUDP and DASH protocols, packet management, simulated DHCP/DNS" />
+<img src="assets/mission-music.svg" width="100%" alt="Music Library Manager — object-oriented C++ with custom memory management and the Rule of Five" />
+
+<br /><br />
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/signoff-light.svg" />
+  <img src="assets/signoff.svg" width="100%" alt="Thanks for stopping by — let's build something together." />
+</picture>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/nave-kapach-367b183a5/"><img src="assets/social-linkedin.svg" height="46" alt="LinkedIn" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/Nave-Kapach"><img src="assets/social-github.svg" height="46" alt="GitHub" /></a>
 </p>
-
-## 🏆 Featured Projects
-* **Latent Space Explorer:** A full-stack application utilizing a Python backend for PCA analysis with a JavaFX frontend.
-* **Video Streaming Server:** Built using custom RUDP and DASH protocols for managing network packets, alongside simulated DHCP/DNS interactions.
-* **Music Library Management System:** A C++ object-oriented application focusing on custom memory management and the Rule of Five.
-
----
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Nave-Kapach&layout=compact&theme=radical&hide_border=true" alt="Top Languages" />
-</div>
