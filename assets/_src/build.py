@@ -103,8 +103,6 @@ class Svg:
 
     def render(self):
         css = font_css(self.used) + "".join(self.css)
-        css += ("@media (prefers-reduced-motion: reduce)"
-                "{*{animation:none!important;}}")
         return (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" '
             f'height="{self.h}" viewBox="0 0 {self.w} {self.h}" fill="none" '
@@ -171,20 +169,15 @@ def radar(s, cx, cy, r, blips):
                   f'{p1[0]:.1f} {p1[1]:.1f}Z" fill="{ACCENT}" fill-opacity="{op:.3f}"/>')
     wedge += (f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy-r}" stroke="{ACCENT}" '
               'stroke-width="2" stroke-linecap="round"/>')
-    s.style(
-        f".sweep{{transform-origin:{cx}px {cy}px;transform-box:view-box;"
-        "animation:spin 4s linear infinite;}"
-        "@keyframes spin{to{transform:rotate(360deg);}}"
-        ".blip{opacity:0;animation:blip 4s linear infinite;}"
-        "@keyframes blip{0%{opacity:0}2%{opacity:1}40%{opacity:.15}100%{opacity:0}}"
-    )
-    s.raw(f'<g>{rings}{cross}{ticks}<g class="sweep">{wedge}</g>')
+    s.raw(f'<g>{rings}{cross}{ticks}<g>{wedge}<animateTransform attributeName="transform" type="rotate" '
+          f'from="0 {cx} {cy}" to="360 {cx} {cy}" dur="4s" repeatCount="indefinite"/></g>')
     for (ang, dist, label) in blips:
         # blip appears when the beam (clockwise from north) passes its angle
         a = math.radians(ang - 90)
         bx, by = cx + r * dist * math.cos(a), cy + r * dist * math.sin(a)
         delay = 4 * ang / 360
-        s.raw(f'<g class="blip" style="animation-delay:{delay:.2f}s">'
+        s.raw(f'<g opacity="0"><animate attributeName="opacity" values="0;1;.15;0" keyTimes="0;.02;.4;1" '
+              f'dur="4s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
               f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="9" fill="{RADAR}" fill-opacity=".18"/>'
               f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="3.5" fill="{RADAR}"/>')
         if label:
@@ -201,9 +194,6 @@ def hero():
         ".in{animation:fadeup .8s cubic-bezier(.2,.7,.2,1) both;}"
         "@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}"
         ".d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}.d5{animation-delay:.9s}"
-        ".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite;}"
-        "@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}"
-        ".caret{animation:blink 1s steps(1) infinite;}@keyframes blink{50%{opacity:0}}"
     )
     s.raw('<g class="in d1">')
     s.text(80, 110, "// hello, world", "JetBrains Mono", 400, 18, ACCENT)
@@ -217,7 +207,8 @@ def hero():
     s.text(238, 246, "Software Developer", "JetBrains Mono", 400, 21, TEXT)
     s.text(474, 246, "·", "JetBrains Mono", 400, 21, ACCENT)
     s.text(500, 246, "Drone Builder", "JetBrains Mono", 400, 21, TEXT)
-    s.raw(f'<rect class="caret" x="672" y="229" width="11" height="22" fill="{ACCENT}"/>')
+    s.raw(f'<rect x="672" y="229" width="11" height="22" fill="{ACCENT}">'
+          '<animate attributeName="opacity" values="1;0" calcMode="discrete" dur="1s" repeatCount="indefinite"/></rect>')
     s.raw("</g>")
     s.raw('<g class="in d4">')
     s.text(80, 290, "Ariel University  ·  3rd year  ·  Israel", "JetBrains Mono", 400, 16, MUTED)
@@ -225,7 +216,9 @@ def hero():
     # status pill
     s.raw('<g class="in d5">')
     s.raw(f'<rect x="80" y="320" width="252" height="42" rx="21" fill="{SURFACE}" stroke="{BORDER}"/>')
-    s.raw(f'<circle class="pulse" cx="104" cy="341" r="5" fill="{RADAR}"/>')
+    s.raw(f'<circle cx="104" cy="341" r="5" fill="{RADAR}">'
+          '<animate attributeName="r" values="5;15" dur="1.8s" repeatCount="indefinite"/>'
+          '<animate attributeName="opacity" values=".6;0" dur="1.8s" repeatCount="indefinite"/></circle>')
     s.raw(f'<circle cx="104" cy="341" r="5" fill="{RADAR}"/>')
     s.text(120, 346, "Open to opportunities", "JetBrains Mono", 600, 15, TEXT)
     s.raw("</g>")
@@ -263,16 +256,11 @@ def header(name, idx, total, title, sub, light=False):
     TEXT_, MUTED_, ACCENT_ = (("#1f2328", "#59636e", "#b86e00") if light else (TEXT, MUTED, ACCENT))
     s = Svg(1280, 104, f"{title} — {sub}")
     cx, cy = 26, 46
-    s.style(
-        f".ret{{transform-origin:{cx}px {cy}px;transform-box:view-box;animation:spin 8s linear infinite;}}"
-        "@keyframes spin{to{transform:rotate(360deg);}}"
-        ".dash{stroke-dasharray:4 8;animation:march 1.2s linear infinite;}"
-        "@keyframes march{to{stroke-dashoffset:-24;}}"
-    )
     # reticle
     s.raw(f'<circle cx="{cx}" cy="{cy}" r="17" stroke="{ACCENT_}" stroke-opacity=".35"/>')
-    s.raw(f'<g class="ret"><path d="M{cx} {cy-22}V{cy-12}M{cx} {cy+12}V{cy+22}'
-          f'M{cx-22} {cy}H{cx-12}M{cx+12} {cy}H{cx+22}" stroke="{ACCENT_}" stroke-width="2"/></g>')
+    s.raw(f'<g><path d="M{cx} {cy-22}V{cy-12}M{cx} {cy+12}V{cy+22}'
+          f'M{cx-22} {cy}H{cx-12}M{cx+12} {cy}H{cx+22}" stroke="{ACCENT_}" stroke-width="2"/>'
+          f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="8s" repeatCount="indefinite"/></g>')
     s.raw(f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="{ACCENT_}"/>')
     s.text(62, 60, title, "Space Grotesk", 700, 38, TEXT_, extra='letter-spacing="-.5"')
     s.text(64, 90, sub, "JetBrains Mono", 400, 14, MUTED_)
@@ -280,7 +268,8 @@ def header(name, idx, total, title, sub, light=False):
     tw = measure(tag, "JetBrains Mono", 600, 13, 2)
     lx = round(62 + measure(title, "Space Grotesk", 700, 38, -.5) + 24)
     rx = round(1276 - tw - 16)
-    s.raw(f'<line class="dash" x1="{lx}" y1="47" x2="{rx}" y2="47" stroke="{ACCENT_}" stroke-opacity=".55" stroke-width="2"/>')
+    s.raw(f'<line x1="{lx}" y1="47" x2="{rx}" y2="47" stroke="{ACCENT_}" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 8">'
+          '<animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1.2s" repeatCount="indefinite"/></line>')
     s.text(1276, 52, tag, "JetBrains Mono", 600, 13, ACCENT_, anchor="end", extra='letter-spacing="2"')
     save(name, s)
 
@@ -313,14 +302,12 @@ def telemetry():
     s.style(
         ".row{animation:row .5s ease-out both;}"
         "@keyframes row{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}"
-        ".live{animation:blink 1.2s steps(1) infinite;}@keyframes blink{50%{opacity:.15}}"
-        ".wave{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s ease-in-out infinite;}"
-        "@keyframes draw{0%{stroke-dashoffset:900}60%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}"
     )
     panel(s, 0, 0, W, H, 16)
     brackets(s, 10, 10, W - 20, H - 20, L=18, op=.7)
     s.raw(f'<line x1="28" y1="66" x2="{W-28}" y2="66" stroke="{BORDER}"/>')
-    s.raw(f'<circle class="live" cx="36" cy="42" r="5" fill="{RADAR}"/>')
+    s.raw(f'<circle cx="36" cy="42" r="5" fill="{RADAR}"><animate attributeName="opacity" values="1;.15" '
+          'calcMode="discrete" dur="1.2s" repeatCount="indefinite"/></circle>')
     s.text(50, 47, "PILOT TELEMETRY", "JetBrains Mono", 600, 14, TEXT, extra='letter-spacing="2"')
     s.text(W - 30, 47, "LIVE", "JetBrains Mono", 600, 12, RADAR, anchor="end",
            cls="live", extra='letter-spacing="2"')
@@ -337,7 +324,9 @@ def telemetry():
     pts = " ".join(f"{32 + i*4},{368 + 10*math.sin(i/3.2)*math.sin(i/11):.1f}" for i in range(125))
     s.text(32, 352, "SIGNAL", "JetBrains Mono", 400, 11, MUTED, extra='letter-spacing="2"')
     s.raw(f'<polyline points="{pts}" stroke="{BORDER}" stroke-width="2" fill="none"/>')
-    s.raw(f'<polyline class="wave" points="{pts}" stroke="{ACCENT}" stroke-width="2" fill="none"/>')
+    s.raw(f'<polyline points="{pts}" stroke="{ACCENT}" stroke-width="2" fill="none" stroke-dasharray="900" stroke-dashoffset="900">'
+          '<animate attributeName="stroke-dashoffset" values="900;0;0" keyTimes="0;.6;1" dur="3s" repeatCount="indefinite"/>'
+          '<animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="3s" repeatCount="indefinite"/></polyline>')
     save("telemetry.svg", s)
 
 
@@ -352,8 +341,6 @@ def loadout():
     W, H = 1280, 250
     s = Svg(W, H, "Loadout — " + "; ".join(f"{g}: {', '.join(items)}" for g, _, items in LOADOUT))
     s.style(
-        ".scan{animation:scan 5s ease-in-out infinite;}"
-        f"@keyframes scan{{0%{{transform:translateX(0);opacity:0}}10%{{opacity:1}}90%{{opacity:1}}100%{{transform:translateX({W-120}px);opacity:0}}}}"
         ".chip{animation:pop .45s ease-out both;}"
         "@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"
     )
@@ -362,8 +349,10 @@ def loadout():
           f"<stop offset='1' stop-color='{ACCENT}' stop-opacity='.12'/></linearGradient>"
           f"<clipPath id='cl'><rect x='1' y='1' width='{W-2}' height='{H-2}' rx='16'/></clipPath></defs>")
     panel(s, 0, 0, W, H, 16)
-    s.raw(f'<g clip-path="url(#cl)"><rect class="scan" x="0" y="0" width="120" height="{H}" fill="url(#sc)"/>'
-          f'<line class="scan" x1="120" y1="0" x2="120" y2="{H}" stroke="{ACCENT}" stroke-opacity=".35"/></g>')
+    s.raw(f'<g clip-path="url(#cl)"><g><rect x="0" y="0" width="120" height="{H}" fill="url(#sc)"/>'
+          f'<line x1="120" y1="0" x2="120" y2="{H}" stroke="{ACCENT}" stroke-opacity=".35"/>'
+          f'<animateTransform attributeName="transform" type="translate" from="0 0" to="{W-120} 0" dur="5s" repeatCount="indefinite"/>'
+          '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="5s" repeatCount="indefinite"/></g></g>')
     y = 44
     n = 0
     for gname, col, items in LOADOUT:
@@ -385,10 +374,9 @@ def loadout():
     s.text(rx + 24, 82, "MODULES LOADED", "JetBrains Mono", 600, 12, MUTED, extra='letter-spacing="2"')
     s.text(rx + 316, 84, f"{total:02d}", "JetBrains Mono", 600, 22, ACCENT, anchor="end")
     s.raw(f'<rect x="{rx+24}" y="104" width="292" height="8" rx="4" fill="{SURFACE}"/>')
-    s.raw(f'<rect class="bar" x="{rx+24}" y="104" width="292" height="8" rx="4" fill="{ACCENT}"/>')
-    s.style(f".bar{{transform-origin:{rx+24}px 108px;transform-box:view-box;animation:fill 2.2s cubic-bezier(.3,.7,.2,1) both}}"
-            "@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
-            ".ok{animation:pop .4s ease-out 2.2s both;}")
+    s.raw(f'<rect x="{rx+24}" y="104" width="292" height="8" rx="4" fill="{ACCENT}">'
+          '<animate attributeName="width" from="0" to="292" dur="2.2s" calcMode="spline" keyTimes="0;1" keySplines=".3 .7 .2 1"/></rect>')
+    s.style(".ok{animation:pop .4s ease-out 2.2s both;}")
     s.raw('<g class="ok">')
     s.raw(f'<circle cx="{rx+30}" cy="150" r="5" fill="{RADAR}"/>')
     s.text(rx + 44, 155, "ALL SYSTEMS GO", "JetBrains Mono", 600, 14, RADAR, extra='letter-spacing="2"')
@@ -401,14 +389,6 @@ def loadout():
 def mission(name, num, domain, title, lines, tags, art, link_hint=None):
     W, H = 1280, 230
     s = Svg(W, H, f"{title} — {' '.join(lines)} ({', '.join(tags)})")
-    s.style(
-        ".pt{animation:fl 3s ease-in-out infinite;}"
-        "@keyframes fl{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--dx),var(--dy))}}"
-        ".pk{animation:pk 2.4s linear infinite;opacity:0}"
-        "@keyframes pk{0%{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(240px);opacity:0}}"
-        ".eq{transform-box:fill-box;transform-origin:bottom;animation:eq 1.1s ease-in-out infinite alternate;}"
-        "@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}"
-    )
     panel(s, 0, 0, W, H, 16)
     s.raw(f'<rect x="0" y="24" width="4" height="{H-48}" rx="2" fill="{ACCENT}"/>')
     s.text(40, 46, f"MISSION {num:02d}", "JetBrains Mono", 600, 13, ACCENT, extra='letter-spacing="2"')
@@ -446,8 +426,9 @@ def art_pca(s, ax, ay, aw, ah):
         py = cy + u * math.sin(ang) + v * math.cos(ang)
         col = RADAR if i % 5 == 0 else TEXT
         dx, dy = rnd.uniform(-4, 4), rnd.uniform(-4, 4)
-        s.raw(f'<circle class="pt" style="--dx:{dx:.1f}px;--dy:{dy:.1f}px;animation-delay:{-rnd.random()*3:.2f}s" '
-              f'cx="{px:.1f}" cy="{py:.1f}" r="3" fill="{col}" fill-opacity=".8"/>')
+        s.raw(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3" fill="{col}" fill-opacity=".8">'
+              f'<animateTransform attributeName="transform" type="translate" values="0 0;{dx:.1f} {dy:.1f};0 0" '
+              f'dur="3s" begin="{-rnd.random()*3:.2f}s" repeatCount="indefinite"/></circle>')
 
 
 def art_stream(s, ax, ay, aw, ah):
@@ -459,7 +440,9 @@ def art_stream(s, ax, ay, aw, ah):
     s.raw(f'<line x1="{x0+26}" y1="{cy}" x2="{x1-26}" y2="{cy}" stroke="{BORDER}" stroke-width="2" stroke-dasharray="3 5"/>')
     for i in range(6):
         col = ACCENT if i % 3 else RADAR
-        s.raw(f'<rect class="pk" style="animation-delay:{i*.4:.1f}s" x="{x0+20}" y="{cy-5}" width="14" height="10" rx="2" fill="{col}"/>')
+        s.raw(f'<rect x="{x0+20}" y="{cy-5}" width="14" height="10" rx="2" fill="{col}" opacity="0">'
+              f'<animateTransform attributeName="transform" type="translate" from="0 0" to="{x1-x0-60} 0" dur="2.4s" begin="{i*.4:.1f}s" repeatCount="indefinite"/>'
+              f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.4s" begin="{i*.4:.1f}s" repeatCount="indefinite"/></rect>')
     s.text(ax + aw / 2, ay + 34, "RUDP  ·  DASH", "JetBrains Mono", 600, 11, ACCENT, anchor="middle", extra='letter-spacing="2"')
 
 
@@ -472,8 +455,12 @@ def art_eq(s, ax, ay, aw, ah):
     for i in range(n):
         h = rnd.uniform(40, ah - 70)
         col = ACCENT if i % 4 else RADAR
-        s.raw(f'<rect class="eq" style="animation-delay:{-rnd.random():.2f}s;animation-duration:{rnd.uniform(.7,1.4):.2f}s" '
-              f'x="{ax+40+i*bw:.1f}" y="{base-h:.1f}" width="{bw-5:.1f}" height="{h:.1f}" rx="2" fill="{col}" fill-opacity=".85"/>')
+        lo = h * .25
+        d = rnd.uniform(.7, 1.4) * 2
+        b = -rnd.random() * d
+        s.raw(f'<rect x="{ax+40+i*bw:.1f}" y="{base-h:.1f}" width="{bw-5:.1f}" height="{h:.1f}" rx="2" fill="{col}" fill-opacity=".85">'
+              f'<animate attributeName="height" values="{lo:.1f};{h:.1f};{lo:.1f}" dur="{d:.2f}s" begin="{b:.2f}s" repeatCount="indefinite"/>'
+              f'<animate attributeName="y" values="{base-lo:.1f};{base-h:.1f};{base-lo:.1f}" dur="{d:.2f}s" begin="{b:.2f}s" repeatCount="indefinite"/></rect>')
     s.raw(f'<line x1="{ax+36}" y1="{base+1}" x2="{ax+aw-36}" y2="{base+1}" stroke="{BORDER}" stroke-width="2"/>')
 
 
@@ -482,11 +469,11 @@ def signoff(name="signoff.svg", light=False):
     TEXT_, MUTED_, ACCENT_ = (("#1f2328", "#59636e", "#b86e00") if light else (TEXT, MUTED, ACCENT))
     W, H = 1280, 150
     s = Svg(W, H, "Thanks for stopping by — let's build something together.")
-    s.style(".ping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite;}"
-            "@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.6);opacity:0}}")
     cx = W / 2
-    s.raw(f'<circle class="ping" cx="{cx}" cy="34" r="14" stroke="{ACCENT_}" stroke-width="2"/>')
-    s.raw(f'<circle class="ping" style="animation-delay:1.1s" cx="{cx}" cy="34" r="14" stroke="{ACCENT_}" stroke-width="2"/>')
+    for b in (0, 1.1):
+        s.raw(f'<circle cx="{cx}" cy="34" r="4" stroke="{ACCENT_}" stroke-width="2" opacity="0">'
+              f'<animate attributeName="r" values="4;36" dur="2.2s" begin="{b}s" repeatCount="indefinite"/>'
+              f'<animate attributeName="opacity" values=".9;0" dur="2.2s" begin="{b}s" repeatCount="indefinite"/></circle>')
     s.raw(f'<circle cx="{cx}" cy="34" r="5" fill="{ACCENT_}"/>')
     s.text(cx, 96, "Thanks for stopping by.", "Space Grotesk", 700, 30, TEXT_, anchor="middle")
     s.text(cx, 128, "Let's build something together — signal's always open.", "JetBrains Mono", 400, 15, MUTED_, anchor="middle")

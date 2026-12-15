@@ -4,7 +4,7 @@
   To change copy or colours: edit assets/_src/build.py and run `python assets/_src/build.py`.
 -->
 
-<a href="https://www.linkedin.com/in/nave-kapach-367b183a5/">
+<a href="https://github.com/Nave-Kapach">
   <img src="assets/hero.svg" width="100%" alt="Nave Kapach — CS Student, Software Developer, Drone Builder. Open to opportunities." />
 </a>
 
