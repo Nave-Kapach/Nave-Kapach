@@ -103,8 +103,6 @@ class Svg:
 
     def render(self):
         css = font_css(self.used) + "".join(self.css)
-        css += ("@media (prefers-reduced-motion: reduce)"
-                "{*{animation:none!important;}}")
         return (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" '
             f'height="{self.h}" viewBox="0 0 {self.w} {self.h}" fill="none" '
