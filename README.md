@@ -69,6 +69,7 @@
   <img src="assets/mission-latent.svg" width="100%" alt="Latent Space Explorer — full-stack app: Python backend for PCA analysis with an interactive JavaFX frontend" />
 </a>
 <img src="assets/mission-streaming.svg" width="100%" alt="Video Streaming Server — custom RUDP and DASH protocols, packet management, simulated DHCP/DNS" />
+<img src="assets/mission-fairtask.svg" width="100%" alt="FairTask — team project: fair allocation of autonomous-vehicle intervention requests to human operators, comparing a linear-programming allocator with greedy policies in an event-driven simulator" />
 
 <br /><br />
 

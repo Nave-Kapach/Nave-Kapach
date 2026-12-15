@@ -464,6 +464,32 @@ def art_eq(s, ax, ay, aw, ah):
     s.raw(f'<line x1="{ax+36}" y1="{base+1}" x2="{ax+aw-36}" y2="{base+1}" stroke="{BORDER}" stroke-width="2"/>')
 
 
+def art_fair(s, ax, ay, aw, ah):
+    """Tasks flow from a dispatcher to three operators whose queues rise and fall."""
+    sx, sy = ax + 52, ay + ah / 2
+    s.raw(f'<rect x="{sx-24}" y="{sy-24}" width="48" height="48" rx="10" fill="{SURFACE}" stroke="{ACCENT}" stroke-opacity=".8"/>')
+    s.text(sx, sy + 5, "LP", "JetBrains Mono", 600, 14, ACCENT, anchor="middle")
+    s.text(sx, sy + 44, "DISPATCH", "JetBrains Mono", 400, 10, MUTED, anchor="middle", extra='letter-spacing="1.5"')
+    ox = ax + 210
+    ys = [ay + 44, ay + ah / 2, ay + ah - 44]
+    queues = [("6;14;9;6", 0), ("10;5;12;10", .7), ("4;11;7;4", 1.4)]
+    for k, oy in enumerate(ys):
+        s.raw(f'<path d="M{sx+26} {sy} C{sx+80} {sy} {ox-70} {oy} {ox-14} {oy}" stroke="{BORDER}" stroke-width="2" stroke-dasharray="3 5"/>')
+        s.raw(f'<circle cx="{ox}" cy="{oy}" r="13" fill="{SURFACE}" stroke="{RADAR}" stroke-opacity=".8"/>')
+        s.text(ox, oy + 4, f"O{k+1}", "JetBrains Mono", 600, 10, RADAR, anchor="middle")
+        vals, _ = queues[k]
+        widths = ";".join(str(int(v) * 7) for v in vals.split(";"))
+        s.raw(f'<rect x="{ox+22}" y="{oy-5}" width="40" height="10" rx="3" fill="{ACCENT}" fill-opacity=".75">'
+              f'<animate attributeName="width" values="{widths}" dur="4.8s" repeatCount="indefinite"/></rect>')
+        for i in range(2):
+            b = k * .55 + i * 1.6
+            s.raw(f'<circle r="4" fill="{ACCENT}" opacity="0">'
+                  f'<animateMotion dur="1.6s" begin="{b:.2f}s" repeatCount="indefinite" '
+                  f'path="M{sx+26} {sy} C{sx+80} {sy} {ox-70} {oy} {ox-14} {oy}"/>'
+                  f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.6s" begin="{b:.2f}s" repeatCount="indefinite"/></circle>')
+    s.text(ax + aw - 20, ay + 32, "PS · GTW · GWU", "JetBrains Mono", 600, 11, ACCENT, anchor="end", extra='letter-spacing="1.5"')
+
+
 # ── Sign-off ─────────────────────────────────────────────────────────
 def signoff(name="signoff.svg", light=False):
     TEXT_, MUTED_, ACCENT_ = (("#1f2328", "#59636e", "#b86e00") if light else (TEXT, MUTED, ACCENT))
@@ -499,3 +525,7 @@ if __name__ == "__main__":
             ["Video streaming over custom RUDP and DASH protocols,",
              "with packet management and simulated DHCP / DNS."],
             ["RUDP", "DASH", "DHCP / DNS"], art_stream)
+    mission("mission-fairtask.svg", 3, "TEAM PROJECT · OPTIMIZATION", "FairTask",
+            ["Fair allocation of autonomous-vehicle help requests to human",
+             "operators: an LP model vs. greedy policies, in an event simulator."],
+            ["Python", "SciPy · LP", "Simulation"], art_fair)
