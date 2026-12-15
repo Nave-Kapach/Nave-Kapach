@@ -499,7 +499,3 @@ if __name__ == "__main__":
             ["Video streaming over custom RUDP and DASH protocols,",
              "with packet management and simulated DHCP / DNS."],
             ["RUDP", "DASH", "DHCP / DNS"], art_stream)
-    mission("mission-music.svg", 3, "SYSTEMS · OOP", "Music Library Manager",
-            ["Object-oriented C++ application built around",
-             "custom memory management and the Rule of Five."],
-            ["C++", "OOP", "Memory mgmt"], art_eq)
