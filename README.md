@@ -69,7 +69,6 @@
   <img src="assets/mission-latent.svg" width="100%" alt="Latent Space Explorer — full-stack app: Python backend for PCA analysis with an interactive JavaFX frontend" />
 </a>
 <img src="assets/mission-streaming.svg" width="100%" alt="Video Streaming Server — custom RUDP and DASH protocols, packet management, simulated DHCP/DNS" />
-<img src="assets/mission-music.svg" width="100%" alt="Music Library Manager — object-oriented C++ with custom memory management and the Rule of Five" />
 
 <br /><br />
 
